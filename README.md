@@ -1,48 +1,49 @@
-# Индикатор баланса DeepSeek для DSH
+# DeepSeek balance indicator for DSH
 
-Показывает доступный баланс аккаунта DeepSeek в нижней строке под полем ввода — справа от индикатора тарифа DeepSeek.
+[English](README.md) | [Русский](README.ru.md)
 
-- В покое показывает сумму пополненного и бонусного (предоставленного) баланса: `Баланс: ¥…`.
-- Рядом показывает оценку расходов за последний час: `· за час: …`. Пока история короче часа, подпись честно пишет доступный период: `· за 17 мин: …`.
-- При наведении показывает разбивку: пополненный и бонусный баланс.
-- Клик обновляет баланс вручную.
-- Баланс также запрашивается при появлении индикатора, при смене состояния аккаунта, при возвращении на вкладку и раз в 60 секунд.
-- Если аккаунт DeepSeek не выбран (вход не выполнен), индикатор скрыт. Если запрос не удался, вместо суммы показывается `—`; клик повторяет запрос.
-- На узком экране подпись «Баланс» скрывается, остаётся сумма.
+Shows the available DeepSeek account balance in the status row below the message composer, to the right of the DeepSeek tariff indicator.
 
-## Оценка расходов за час
+- In its normal state the indicator shows the sum of the topped-up and granted (bonus) balance: `Balance: ¥…`.
+- Next to it, it shows an estimate of spending over the last hour: `· last hour: …`. While history is shorter than an hour, the label reports only the available period: `· last 17 min: …`.
+- Hover shows the breakdown: topped-up and bonus balance.
+- Click refreshes the balance.
+- The balance is also requested when the indicator mounts, when the account state changes, when the window becomes visible again and every 60 seconds.
+- If no DeepSeek account is signed in, the indicator is hidden. If a request fails, `—` is shown instead of the amount; clicking retries.
+- On narrow screens the "Balance" label is hidden and only the amount remains.
 
-Плагин уже опрашивает баланс раз в минуту, поэтому сохраняет наблюдаемые суммы в локальной истории браузера (до двух часов, примерно 120 точек) и считает расход как сумму снижений баланса за последний час. Это оценка: пополнения не считаются расходом, а если приложение не было запущено, часть интервала могла не наблюдаться. В первые минуты после установки подпись показывает доступный период — например, `за 17 мин`. После накопления часа записей она становится `за час`.
+## Hourly spending estimate
 
-История хранится только локально в `localStorage` этого приложения (ключ `dsh.deepseek-balance.local-history.v1`) и никуда не отправляется. Она очищается при выходе из аккаунта DeepSeek. Значения баланса в файлах плагина не хранятся.
+The plugin already polls the balance once a minute, so it keeps observed totals in a browser-local history (up to two hours, about 120 samples) and calculates spending as the sum of balance decreases over the last hour. This is an estimate: top-ups are not counted as spending, and if the app was not running, part of the interval may not have been observed. In the first minutes after installation the label shows the available period — for example, `last 17 min`. After an hour of samples it becomes `last hour`.
 
-## Требования
+The history is stored only locally in the app's `localStorage` (key `dsh.deepseek-balance.local-history.v1`) and is not sent anywhere. It is cleared when you sign out of the DeepSeek account. Balance values are not stored in the plugin files.
 
-- DeepSeek Harness 0.3.0-rc.4 или новее.
-- Включённый штатный плагин входа в аккаунт DeepSeek и выполненный вход. Баланс берётся из той же учётной записи DeepSeek, что и в «Настройки → Аккаунт».
-- Плагин не показывает баланс API-ключей сторонних провайдеров.
+## Requirements
 
-## Установка
+- DeepSeek Harness 0.3.0-rc.4 or newer.
+- The built-in DeepSeek account sign-in plugin enabled, with a signed-in account. The balance comes from the same DeepSeek account as in Settings → Account.
+- The plugin does not show balances for API keys of third-party providers.
 
-### С GitHub
+## Installation
+
+### From GitHub
 
 ```sh
 dsh plugin --profile desktop add github:fuzzydevil/dsh-deepseek-balance-indicator
 ```
 
-Или через интерфейс: **Plugins → Add plugin** → вставить
-`github:fuzzydevil/dsh-deepseek-balance-indicator` → **Install**.
+Or in the UI: **Plugins → Add plugin** → paste `github:fuzzydevil/dsh-deepseek-balance-indicator` → **Install**.
 
-### Из локальной папки
+### From a local folder
 
-В DSH откройте **Plugins → Add plugin** и выберите папку `deepseek-balance-indicator` (внутри должен лежать `package.json`). После установки индикатор появится в строке под полем ввода; обновите страницу, если он не появился сразу.
+In DSH open **Plugins → Add plugin** and select the `deepseek-balance-indicator` folder (it must contain `package.json`). After installation the indicator appears in the row below the composer; refresh the page if it does not appear immediately.
 
-Или из командной строки:
+Or from the command line:
 
 ```sh
 dsh plugin --profile desktop add ./deepseek-balance-indicator
 ```
 
-## Как это устроено
+## How it works
 
-Плагин добавляет отдельную запись `deepseek-balance` в штатный слот `conversation.composer.dock` и задаёт ей CSS-порядок `order: 3`, поэтому она встаёт правее индикатора тарифа. Данные запрашиваются через штатный `ctx.remote.account.getBalance` у выбранного аккаунта DeepSeek; клиентских пакетов DSH плагин не импортирует — только `react`. Значения не сохраняются на диск и не покидают Host: плагин лишь показывает результат запроса.
+The plugin adds a separate `deepseek-balance` entry to the built-in `conversation.composer.dock` slot with CSS order `order: 3`, so it sits to the right of the tariff indicator. Data is requested through the built-in `ctx.remote.account.getBalance` for the selected DeepSeek account; no DSH client packages are imported — only `react`. The plugin does not send the balance anywhere; to calculate the hourly estimate it keeps only a local rolling history of the totals in `localStorage`.
