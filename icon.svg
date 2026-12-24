@@ -1,0 +1,12 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="balance-wallet-blue" x1="6" y1="8" x2="30" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6E8BFF"/>
+      <stop offset="1" stop-color="#4160D8"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="9" width="24" height="19" rx="4.5" fill="url(#balance-wallet-blue)"/>
+  <path d="M6.5 14.5h23" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.6"/>
+  <rect x="20" y="16.5" width="11" height="7" rx="3.5" fill="#FFFFFF"/>
+  <circle cx="25" cy="20" r="1.5" fill="#2E9F68"/>
+</svg>

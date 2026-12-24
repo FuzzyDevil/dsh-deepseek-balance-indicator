@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek balance indicator",
+    "description": "Shows the available DeepSeek account balance in the composer status row, to the right of the tariff indicator. Hover to see the topped-up and granted breakdown, or click to refresh; the balance also refreshes every minute and when the account changes. Hidden while no DeepSeek account is signed in."
+  }
+}
