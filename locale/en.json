@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DeepSeek balance indicator",
-    "description": "Shows the available DeepSeek account balance in the composer status row, to the right of the tariff indicator. Hover to see the topped-up and granted breakdown, or click to refresh; the balance also refreshes every minute and when the account changes. Hidden while no DeepSeek account is signed in."
+    "description": "Shows the available DeepSeek account balance and the estimated spending over the last hour in the composer status row, to the right of the tariff indicator. Hover to see the topped-up and granted breakdown, or click to refresh; the balance also refreshes every minute and when the account changes. The hourly estimate needs one hour of local balance samples and ignores top-ups; history is kept for two hours in local storage. Hidden while no DeepSeek account is signed in."
   }
 }
