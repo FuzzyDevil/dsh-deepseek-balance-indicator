@@ -176,7 +176,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'locale', 'accountUi', 'remote', 'remote.account'],
+      inject: ['slots', 'locale', 'accountUi', 'remote', 'remote:account'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, dictionaries), 'balance indicator: dictionaries');
 

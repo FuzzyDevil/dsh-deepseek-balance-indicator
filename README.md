@@ -12,6 +12,15 @@ Shows the available DeepSeek account balance in the status row below the message
 - If no DeepSeek account is signed in, the indicator is hidden. If a request fails, `—` is shown instead of the amount; clicking retries.
 - On narrow screens the "Balance" label is hidden and only the amount remains.
 
+## What's new in 1.2.0
+
+- Support for DeepSeek Harness 0.4.0-rc.1 (`engines.dsh` is now `^0.4.0-rc.1`).
+- Migrated the Cordis account service key from `remote.account` to `remote:account`, as DSH 0.4.0 requires for associated services.
+- Verified the composer dock slot, account UI state and `remote.account.getBalance` against DSH 0.4.0-rc.1; the balance and hourly spending estimate work as before.
+- DeepSeek Harness 0.3.x is no longer supported by 1.2.0; version 1.1.0 remains available for it.
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## Hourly spending estimate
 
 The plugin already polls the balance once a minute, so it keeps observed totals in a browser-local history (up to two hours, about 120 samples) and calculates spending as the sum of balance decreases over the last hour. This is an estimate: top-ups are not counted as spending, and if the app was not running, part of the interval may not have been observed. In the first minutes after installation the label shows the available period — for example, `last 17 min`. After an hour of samples it becomes `last hour`.
@@ -20,7 +29,7 @@ The history is stored only locally in the app's `localStorage` (key `dsh.deepsee
 
 ## Requirements
 
-- DeepSeek Harness 0.3.0-rc.4 or newer.
+- DeepSeek Harness 0.4.0-rc.1 or newer. Version 1.1.0 remains available for DSH 0.3.x.
 - The built-in DeepSeek account sign-in plugin enabled, with a signed-in account. The balance comes from the same DeepSeek account as in Settings → Account.
 - The plugin does not show balances for API keys of third-party providers.
 
@@ -43,6 +52,16 @@ Or from the command line:
 ```sh
 dsh plugin --profile desktop add ./deepseek-balance-indicator
 ```
+
+## Updating
+
+- A plugin installed from the npm registry is checked on the DSH **Plugins** page and updated with its **Update** button.
+- In DSH 0.4.0-rc.1 a plugin installed from GitHub or from a local folder has no version updates on that page. Update it by reinstalling from GitHub: open the plugin in **Plugins**, remove it, then **Add plugin** with `github:fuzzydevil/dsh-deepseek-balance-indicator`. From the command line:
+  ```sh
+  dsh plugin --profile desktop remove @local/deepseek-balance-indicator
+  dsh plugin --profile desktop add github:fuzzydevil/dsh-deepseek-balance-indicator
+  ```
+- To update the local-folder copy, replace the files in the folder the profile links to and restart DSH.
 
 ## How it works
 
